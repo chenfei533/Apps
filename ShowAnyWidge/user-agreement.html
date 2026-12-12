@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>User Agreement | ShowAnyWidge</title>
+<style>
+body { margin: 0; font: 1rem/1.65 system-ui, sans-serif; }
+main { max-width: 44rem; margin: auto; padding: 2rem 1.25rem 3rem; }
+h1, h2 { line-height: 1.25; }
+h2 { margin-top: 2rem; font-size: 1.2rem; }
+footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid GrayText; }
+a { overflow-wrap: anywhere; }
+.language-switch { display: flex; flex-wrap: wrap; gap: 1rem; }
+.language-switch a { display: inline-flex; align-items: center; min-height: 44px; }
+.language-switch a[aria-current] { font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+<nav class="language-switch" aria-label="Language / 语言">
+<a href="#en" lang="en" hreflang="en" aria-current="true">English</a>
+<a href="#zh-CN" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+</nav>
+<article id="en" lang="en">
+<header>
+<p>ShowAnyWidge</p>
+<h1>User Agreement</h1>
+<p>Version 1.0 · Effective upon the app’s first public release</p>
+</header>
+<section><h2>About this agreement</h2><p>This agreement applies to ShowAnyWidge for iPhone and its Home Screen widgets. The provider is identified on the app’s App Store listing. ShowAnyWidge lets you create photo frames, adjust composition, and display a fixed photo or a rotation of photos.</p></section>
+<section><h2>App license</h2><p>The <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard End User License Agreement</a> applies to the App Store version unless its listing specifies a separate license. Use the app on compatible devices you own or control as permitted by the applicable license.</p></section>
+<section><h2>Your photos</h2><p>You retain any rights you hold in your photos. Import and display only images you are permitted to use. Photos placed in a Home Screen widget may be seen by people who can view your device. You can change the displayed content in the app or remove the widget from the Home Screen.</p></section>
+<section><h2>Widget behavior</h2><p>iOS manages widget availability and update timing. Rotation intervals set the intended cadence, and actual changes may occur later. Compatibility depends on the device and iOS version. Keep the originals of any photos you want to retain.</p></section>
+<section><h2>Updates and consumer rights</h2><p>If we make material changes to this agreement, we will update this page and provide notice as appropriate. Your statutory consumer rights and any liabilities that applicable law makes mandatory continue to apply.</p></section>
+<section><h2>Contact</h2><p>Email <a href="mailto:chenfei_0426@163.com">chenfei_0426@163.com</a>.</p></section>
+<footer><a href="privacy-policy.html#en">Read the Privacy Policy</a></footer>
+</article>
+<article id="zh-CN" lang="zh-CN" hidden>
+<header>
+<p>ShowAnyWidge</p>
+<h1>用户协议</h1>
+<p>版本 1.0 · 自 App 首次公开发布之日起生效</p>
+</header>
+<section><h2>协议范围</h2><p>本协议适用于 ShowAnyWidge iPhone App 及其主屏幕小组件。提供方以 App Store 产品页列示为准。你可以创建相框、调整构图，并选择展示固定单张照片或自动轮播。</p></section>
+<section><h2>应用许可</h2><p>从 App Store 获取的版本适用 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 标准最终用户许可协议</a>，但产品页另行列出适用许可时从其规定。你可依据适用许可，在自己拥有或控制的兼容设备上使用 App。</p></section>
+<section><h2>你的照片</h2><p>你保留对照片享有的权利。请只导入和展示你有权使用的图片。能看到你设备的人也可能看到主屏幕小组件里的照片。你可以在 App 内更改展示内容，或从主屏幕移除小组件。</p></section>
+<section><h2>小组件行为</h2><p>iOS 管理小组件的可用性和更新时间。轮播间隔是计划频率，实际换图可能延后。兼容性取决于设备和 iOS 版本。请保留你想长期保存的照片原图。</p></section>
+<section><h2>更新与消费者权利</h2><p>如果本协议有重要变化，我们会更新本页并以适当方式告知。你依法享有的消费者权利和法律规定不得免除的责任继续适用。</p></section>
+<section><h2>联系</h2><p>邮箱为 <a href="mailto:chenfei_0426@163.com">chenfei_0426@163.com</a>。</p></section>
+<footer><a href="privacy-policy.html#zh-CN">查看隐私政策</a></footer>
+</article>
+</main>
+<script>
+function updateLanguage() {
+  const language = location.hash === '#zh-CN' ? 'zh-CN' : 'en';
+  document.documentElement.lang = language;
+  for (const article of document.querySelectorAll('main article')) {
+    article.hidden = article.lang !== language;
+  }
+  const pageTitle = document.querySelector('main article:not([hidden]) h1').textContent;
+  document.title = pageTitle + ' | ShowAnyWidge';
+  for (const link of document.querySelectorAll('.language-switch a')) {
+    if (link.hreflang === language) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', updateLanguage);
+updateLanguage();
+</script>
+</body>
+</html>
